@@ -52,11 +52,18 @@
     // Stema estompată, filigran central.
     // place(center + horizon, image("logo-fundal.png", width: 96mm))
     // Chenare ornamentale pe margini (dreapta = oglindit).
-    // place(left + horizon, image("margine.png", height: 190mm))
-    // place(right + horizon, scale(x: -100%, reflow: false, image(
-    //   "margine.png",
-    //   height: 190mm,
-    // )))
+    place(
+      horizon,
+      rotate(90deg, image("margine-v3.png")),
+      dx: 50% - 8.5pt,
+      dy: 14mm,
+    )
+    place(
+      horizon,
+      rotate(-90deg, image("margine-v3.png")),
+      dx: -50% + 8.5pt,
+      dy: 14mm,
+    )
   },
   footer: align(center)[
     #set par(leading: 0.35em)
@@ -147,3 +154,4 @@
 #for (zi, info) in program {
   day-block(title-case(zi), info.data, info.activitati)
 }
+
