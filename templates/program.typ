@@ -39,70 +39,80 @@
 #set page(
   width: 148mm,
   height: 210mm,
-  margin: (x: 16mm, top: 13mm, bottom: 18mm),
+  // margin: (x: 16mm, top: 130mm, bottom: 18mm),
+  margin: 0mm,
   fill: gold,
   background: {
     // Textura aurie pe toată pagina.
     place(top + left, image(
       "fundal.png",
-      width: 148mm,
-      height: 210mm,
+      width: 100%,
+      height: 100%,
       fit: "cover",
     ))
     // Stema estompată, filigran central.
-    // place(center + horizon, image("logo-fundal.png", width: 96mm))
+    place(
+      center + horizon,
+      dy: 6.7mm,
+      image(
+        "logo-fundal.png",
+        width: 98mm,
+        height: 147mm,
+      ),
+    )
     // Chenare ornamentale pe margini (dreapta = oglindit).
     place(
-      horizon,
-      rotate(90deg, image("margine-v3.png")),
+      center + horizon,
       dx: 50% - 8.5pt,
       dy: 14mm,
+      rotate(
+        90deg,
+        image(
+          "margine.png",
+        ),
+      ),
     )
     place(
-      horizon,
-      rotate(-90deg, image("margine-v3.png")),
+      center + horizon,
       dx: -50% + 8.5pt,
       dy: 14mm,
+      rotate(
+        -90deg,
+        image(
+          "margine.png",
+        ),
+      ),
     )
+    // Header
+    place(top + center, [
+      #image("logo-header.png", height: 11mm),
+      #text(font: "Cinzel", size: 26pt)[Program]
+      #v(-3.1mm)
+      #text(font: "Cormorant SC", size: 20pt)[#subtitle]
+    ])
+    // Footer
+    place(bottom + center, dx: -15mm, dy: -5.2mm, image("linie-footer.png"))
+    place(bottom + center, dx: 15mm, dy: -5.2mm, image("linie-footer.png"))
+    place(bottom + center, dy: -4.2mm, [
+      #set par(leading: 0.5em)
+      #linebreak()
+      #text(font: "Cormorant SC", size: 6.9pt)[BISERICA]
+      #linebreak()
+      #text(
+        font: "Cormorant SC",
+        size: 8.9pt,
+      )[FOIȘORUL]
+      #linebreak()
+      #text(
+        font: "Cormorant SC",
+        size: 8.9pt,
+      )[MAVROCORDAȚILOR]
+    ])
   },
-  footer: align(center)[
-    #set par(leading: 0.35em)
-    #image("linie-footer.png", height: 2.5mm)
-    #v(1mm)
-    #text(font: "Cormorant SC", size: 8pt, fill: ink, tracking: 1pt)[biserica]
-    #linebreak()
-    #text(
-      font: "Cormorant SC",
-      weight: "bold",
-      size: 10.5pt,
-      fill: ink,
-      tracking: 2pt,
-    )[FOIȘORUL]
-    #linebreak()
-    #text(
-      font: "Cormorant SC",
-      weight: "bold",
-      size: 10.5pt,
-      fill: ink,
-      tracking: 2pt,
-    )[MAVROCORDAȚILOR]
-  ],
-  footer-descent: 4mm,
 )
 
 #set text(fill: ink, lang: "ro")
 #set par(leading: 0.5em, spacing: 0.5em)
-
-// ─── Antet ───────────────────────────────────────────────────────────────
-#align(center)[
-  #image("logo-header.png", height: 9mm)
-  #v(2mm)
-  #text(font: "Cinzel", size: 27pt, tracking: 2pt)[Program]
-  #v(0.5mm)
-  #text(font: "Cormorant SC", size: 14pt, tracking: 1.5pt)[#subtitle]
-]
-
-#v(4mm)
 
 // ─── Un bloc pentru fiecare zi ───────────────────────────────────────────
 #let day-block(name, date, acts) = {
@@ -151,7 +161,7 @@
   v(3pt)
 }
 
-#for (zi, info) in program {
-  day-block(title-case(zi), info.data, info.activitati)
-}
+// #for (zi, info) in program {
+//   day-block(title-case(zi), info.data, info.activitati)
+// }
 
