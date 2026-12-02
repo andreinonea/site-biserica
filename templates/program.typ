@@ -60,18 +60,22 @@
         height: 147mm,
       ),
     )
-    // Chenare ornamentale pe margini (dreapta = oglindit).
+    // Chenar ornamental pe marginea dreapta.
     place(
       center + horizon,
       dx: 50% - 8.5pt,
       dy: 14mm,
       rotate(
-        90deg,
-        image(
-          "margine.png",
+        -90deg,
+        scale(
+          y: -100%,
+          image(
+            "margine.png",
+          ),
         ),
       ),
     )
+    // Chenar ornamental pe marginea stanga.
     place(
       center + horizon,
       dx: -50% + 8.5pt,
