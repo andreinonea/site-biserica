@@ -124,11 +124,10 @@
 #set par(leading: 0.5em, spacing: 0.5em)
 
 // ─── Un bloc pentru fiecare zi ───────────────────────────────────────────
-#let day-block(name, date, acts) = {
+#let day-block(name, date, acts, ag: 6.9pt, tight: 0.3) = {
   grid(
     columns: (auto, 1fr),
     column-gutter: 12pt,
-    align: top,
     // Coloana stângă: numele zilei + data (interlinie strânsă).
     {
       set par(leading: 0.35em)
@@ -147,7 +146,13 @@
       grid(
         columns: (1fr, auto),
         column-gutter: 10pt,
-        row-gutter: 9.9pt,
+        row-gutter: 0pt,
+        // Activitatile fara ora „urmeaza” pe cea de deasupra → spatiu mai mic.
+        inset: (x, y) => (
+          top: if y == 0 { 0pt } else if acts.at(y).ora == "" {
+            ag * tight
+          } else { ag },
+        ),
         ..acts
           .map(a => (
             align(right, text(
@@ -165,16 +170,78 @@
       )
     },
   )
-  v(2pt)
   image("despartitor.png", width: 100%)
-  v(3pt)
 }
 
 #set page(
-  margin: (x: 13mm, top: 42mm, bottom: 17mm),
+  margin: (x: 13mm, top: 42mm, bottom: 19mm),
 )
 
-#for (zi, info) in program {
-  day-block(title-case(zi), info.data, info.activitati)
+#let program_fit(program) = {
+  let GUTTER-MIN = 3mm // spațiul minim între zile
+  let GUTTER-MAX = 22mm // plafon pt. spațiul între zile
+  let AG = 6.9pt // spațiu confortabil între activități distincte
+  let AG-MIN = 0pt
+
+  block(
+    // fill: teal,
+    width: 100%,
+    height: 100%,
+    layout(size => {
+      let pairs = program.pairs()
+      let n = pairs.len()
+      let gaps = calc.max(n - 1, 1)
+      let day-heights(ag) = pairs.map(((zi, info)) => {
+        measure(block(
+          width: size.width,
+          day-block(title-case(zi), info.data, info.activitati, ag: ag),
+        )).height
+      })
+
+      // 1) Micșorează spațiul dintre activități DOAR dacă nu încape altfel.
+      let ag = AG
+      if day-heights(AG).sum(default: 0pt) + GUTTER-MIN * gaps > size.height {
+        let lo = AG-MIN
+        let hi = AG
+        for _ in range(24) {
+          let mid = (lo + hi) / 2
+          if (
+            day-heights(mid).sum(default: 0pt) + GUTTER-MIN * gaps
+              <= size.height
+          ) {
+            lo = mid
+          } else { hi = mid }
+        }
+        ag = lo
+      }
+
+      // 2) Umple pagina prin SPAȚIUL DINTRE ZILE; linia despărțitoare rămâne lipită de zi.
+      let total = day-heights(ag).sum(default: 0pt)
+      let g = calc.max(GUTTER-MIN, calc.min(
+        GUTTER-MAX,
+        (size.height - total) / gaps,
+      ))
+      let blocks = pairs.map(((zi, info)) => block(
+        // fill: white,
+        width: size.width,
+        day-block(title-case(zi), info.data, info.activitati, ag: ag),
+      ))
+      let body = grid(rows: (auto,) * n, row-gutter: g, ..blocks)
+
+      // siguranță: dacă nici cu spații minime nu încape, scalează (nu trece pe pagina 2)
+      let used = total + g * gaps
+      if used > size.height {
+        let s = size.height / used
+        scale(
+          origin: top + center,
+          x: s * 100%,
+          y: s * 100%,
+          reflow: true,
+          body,
+        )
+      } else { body }
+    }),
+  )
 }
 
+#program_fit(program)
