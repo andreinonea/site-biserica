@@ -53,7 +53,7 @@
     // Stema estompată, filigran central.
     place(
       center + horizon,
-      dy: 6.7mm,
+      dy: 3.1mm,
       image(
         "logo-fundal.png",
         width: 98mm,
@@ -64,7 +64,7 @@
     place(
       center + horizon,
       dx: 50% - 8.5pt,
-      dy: 14mm,
+      dy: 9.6mm,
       rotate(
         -90deg,
         scale(
@@ -79,7 +79,7 @@
     place(
       center + horizon,
       dx: -50% + 8.5pt,
-      dy: 14mm,
+      dy: 9.6mm,
       rotate(
         -90deg,
         image(
@@ -87,11 +87,16 @@
         ),
       ),
     )
-    // Header
+    // Header logo
     place(top + center, [
-      #image("logo-header.png", height: 11mm),
+      #image("logo-header.png", height: 11mm)
+    ])
+    // Header title
+    place(top + center, dy: 13mm, [
       #text(font: "Cinzel", size: 26pt)[Program]
-      #v(-3.1mm)
+    ])
+    // Header subtitle
+    place(top + center, dy: 23mm, [
       #text(font: "Cormorant SC", size: 20pt)[#subtitle]
     ])
     // Footer
@@ -142,7 +147,7 @@
       grid(
         columns: (1fr, auto),
         column-gutter: 10pt,
-        row-gutter: 2.5pt,
+        row-gutter: 9.9pt,
         ..acts
           .map(a => (
             align(right, text(
@@ -165,7 +170,11 @@
   v(3pt)
 }
 
-// #for (zi, info) in program {
-//   day-block(title-case(zi), info.data, info.activitati)
-// }
+#set page(
+  margin: (x: 13mm, top: 42mm, bottom: 17mm),
+)
+
+#for (zi, info) in program {
+  day-block(title-case(zi), info.data, info.activitati)
+}
 
