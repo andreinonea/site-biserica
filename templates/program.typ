@@ -21,19 +21,53 @@
   upper(cl.first()) + cl.slice(1).join()
 }
 
-// Oră normalizată la HH:MM („8:00” → „08:00”, gol → gol).
+// Oră normalizată la HH:MM („8:00” → „08:00”, „8:5” → „08:05”, gol → gol).
 #let fmt-time(t) = {
   if t == none or t == "" { return "" }
   let p = t.split(":")
   let h = p.at(0)
   if h.len() == 1 { h = "0" + h }
-  h + ":" + p.at(1, default: "00")
+  let m = p.at(1, default: "00")
+  if m.len() == 1 { m = "0" + m }
+  h + ":" + m
 }
 
-// Interval săptămânal pentru subtitlu (prima – ultima zi).
-#let subtitle = if zile.len() > 0 {
-  "Săptămâna " + zile.first().at(1).data + " – " + zile.last().at(1).data
-} else { "Săptămâna" }
+// Dată ISO („2026-01-24”) → părțile (an, lună, zi), sau none dacă nu e ISO.
+#let iso-parts(s) = {
+  if type(s) != str { return none }
+  let p = s.split("-")
+  if p.len() == 3 and p.at(0).len() == 4 and p.at(1).len() == 2 and p.at(2).len() == 2 {
+    p
+  } else { none }
+}
+
+// Data unei zile: „2026-01-24” → „24.01”; dacă nu e ISO, textul brut.
+#let fmt-date(s) = {
+  let p = iso-parts(s)
+  if p == none { return s }
+  p.at(2) + "." + p.at(1)
+}
+
+// Interval săptămânal pentru subtitlu: „Săptămâna 23.08 – 30.08.2026”.
+// La trecerea dintr-un an în altul se arată ambii ani: „29.12.2026 – 04.01.2027”.
+// Dacă datele nu sunt ISO, se arată textul brut (compatibilitate).
+#let subtitle = {
+  if zile.len() == 0 {
+    "Săptămâna"
+  } else {
+    let a = iso-parts(zile.first().at(1).data)
+    let b = iso-parts(zile.last().at(1).data)
+    if a == none or b == none {
+      "Săptămâna " + zile.first().at(1).data + " – " + zile.last().at(1).data
+    } else if a.at(0) == b.at(0) {
+      // același an → an doar la final
+      "Săptămâna " + a.at(2) + "." + a.at(1) + " – " + b.at(2) + "." + b.at(1) + "." + b.at(0)
+    } else {
+      // an diferit → ambii ani
+      "Săptămâna " + a.at(2) + "." + a.at(1) + "." + a.at(0) + " – " + b.at(2) + "." + b.at(1) + "." + b.at(0)
+    }
+  }
+}
 
 // ─── Pagină ──────────────────────────────────────────────────────────────
 #set page(
@@ -138,7 +172,7 @@
         tracking: 0.5pt,
       )[#name]
       linebreak()
-      text(font: "Cormorant SC", size: 11pt)[#date]
+      text(font: "Cormorant SC", size: 11pt)[#fmt-date(date)]
     },
     // Coloana dreaptă: activitățile, aliniate la dreapta, cu ora în capăt.
     {

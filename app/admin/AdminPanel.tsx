@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { BookingRecord } from "@/lib/bookings";
 import type { AdminUser } from "@/lib/admin";
+import { formatProgramDate } from "@/lib/program-date";
 
 type PanelProps = {
   bookings: BookingRecord[];
@@ -890,7 +891,7 @@ export default function AdminPanel({
                                 {label}
                               </span>
                               <span className="text-xs text-[#6b5a2b]">
-                                {day.data || "Fara data"}
+                                {formatProgramDate(day.data) || "Fara data"}
                               </span>
                             </div>
                           </div>
@@ -920,11 +921,11 @@ export default function AdminPanel({
                                   Data
                                 </span>
                                 <input
+                                  type="date"
                                   value={day.data}
                                   onChange={(event) =>
                                     updateDayField(day.id, "data", event.target.value)
                                   }
-                                  placeholder="ex. 11 ianuarie"
                                   className="rounded-md border border-[#e4d4b0] bg-white px-3 py-2 text-sm text-[#2b220a] focus:outline-none focus:ring-2 focus:ring-[#2b220a]/20"
                                 />
                               </div>

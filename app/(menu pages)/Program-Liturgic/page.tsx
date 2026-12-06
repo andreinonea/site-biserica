@@ -1,5 +1,6 @@
 "use client";
 import Logo from "@/components/optimized/components/Logo";
+import { formatProgramDate } from "@/lib/program-date";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -110,7 +111,7 @@ export default function Page() {
                 {zi.zi_saptamana.charAt(0).toUpperCase() +
                   zi.zi_saptamana.slice(1)}
               </span>
-              <span className="text-[#C59D30]/90">, {zi.data}</span>
+              <span className="text-[#C59D30]/90">, {formatProgramDate(zi.data)}</span>
               <ul className="space-y-1 ml-4 mb-6 mt-6 ">
                 {zi.activitati.map((act, idx) => (
                   <li key={idx} className="flex items-start gap-3">
