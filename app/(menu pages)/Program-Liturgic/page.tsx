@@ -100,7 +100,7 @@ export default function Page() {
             disabled={pdfLoading}
             className="rounded-full border border-[#C59D30]/60 px-6 py-2 text-[#C59D30] transition-colors hover:bg-[#C59D30]/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {pdfLoading ? "Se genereaza..." : "Descarca PDF"}
+            {pdfLoading ? "Se generează..." : "Descarcă PDF"}
           </button>
         </div>
 
