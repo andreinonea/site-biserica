@@ -93,18 +93,7 @@ export default function Page() {
           Program liturgic
         </h1>
 
-        <div className="relative z-2 flex justify-center mb-12">
-          <button
-            type="button"
-            onClick={descarcaPdf}
-            disabled={pdfLoading}
-            className="rounded-full border border-[#C59D30]/60 px-6 py-2 text-[#C59D30] transition-colors hover:bg-[#C59D30]/10 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {pdfLoading ? "Se generează..." : "Descarcă PDF"}
-          </button>
-        </div>
-
-        <div className="relative z-1 max-w-4xl mx-auto space-y-10 mb-20">
+        <div className="relative z-1 max-w-4xl mx-auto space-y-10 mb-12">
           {program.map((zi, i) => (
             <div key={i} className="border-b border-[#C59D30]/30 pb-4">
               <span className="text-2xl font-[merriweather] font-semibold text-[#C59D30]">
@@ -123,6 +112,18 @@ export default function Page() {
             </div>
           ))}
         </div>
+
+        <div className="relative z-2 flex justify-center mb-20">
+          <button
+            type="button"
+            onClick={descarcaPdf}
+            disabled={pdfLoading}
+            className="rounded-full border border-[#C59D30]/60 px-6 py-2 text-[#C59D30] transition-colors hover:bg-[#C59D30]/10 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {pdfLoading ? "Se generează..." : "Descarcă PDF"}
+          </button>
+        </div>
+
         <Logo theme='light' />
       </motion.div>
     </div>
